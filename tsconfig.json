@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                // Needed for async/await
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "rootDir": "./",                    // Source root
+    "outDir": "./dist",                 // Compiled JS output
+
+    "esModuleInterop": true,            // Allows import default from CJS
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+
+    "forceConsistentCasingInFileNames": true,
+    "strict": false,                    // Can enable later if needed
+    "skipLibCheck": true
+  },
+
+  "include": [
+    "services/**/*",
+    "layers/**/*",
+    "libs/**/*",
+    "utils/**/*",
+    "**/*.ts"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".serverless",
+    ".webpack"
+  ]
+}

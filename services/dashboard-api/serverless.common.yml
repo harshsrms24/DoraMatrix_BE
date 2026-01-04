@@ -1,0 +1,21 @@
+service: dashboard-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+
+plugins:
+  - serverless-offline
+
+layers:
+  modelsLib:
+    path: ./layers/models_lib
+  helperLib:
+    path: ./layers/helper_lib
+
+functions:
+  getDoraOverview:
+    handler: handler.getDoraOverview
+  getTicketDetails:
+    handler: handler.getTicketDetails

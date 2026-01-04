@@ -1,0 +1,24 @@
+service: test-api-prod
+
+custom:
+  env: prod
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  stage: prod
+  region: ap-south-1
+  environment:
+    DB_HOST: ${ssm:/dora/${self:custom.env}/db_host}
+    DB_USER: ${ssm:/dora/${self:custom.env}/db_user}
+    DB_PASSWORD: ${ssm:/dora/${self:custom.env}/db_password~true}
+    DB_NAME: ${ssm:/dora/${self:custom.env}/db_name}
+
+functions:
+  ${file(./serverless.common.yml):functions}
+
+layers:
+  ${file(./serverless.common.yml):layers}
+
+plugins:
+  ${file(./serverless.common.yml):plugins}

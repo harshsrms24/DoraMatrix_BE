@@ -1,0 +1,16 @@
+service: cron-jobs
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+
+layers:
+  modelsLib:
+    path: ../../layers/models_lib
+
+functions:
+  calculateDoraDaily:
+    handler: calculate-dora.calculate
+    events:
+      - schedule: rate(24 hours)

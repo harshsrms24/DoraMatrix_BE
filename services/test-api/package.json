@@ -1,0 +1,16 @@
+{
+  "name": "test-api",
+  "version": "1.0.0",
+  "scripts": {
+    "offline": "serverless offline --config serverless.local.yml",
+    "deploy:dev": "serverless deploy --config serverless.dev.yml",
+    "deploy:prod": "serverless deploy --config serverless.prod.yml"
+  },
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {
+    "serverless": "^3",
+    "serverless-esbuild": "^1",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,19 @@
+service: test-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  stage: ${opt:stage}
+
+layers:
+  modelsLib:
+    path: ../../layers/models_lib
+
+functions:
+  jiraWebhook:
+    handler: handler.jiraWebhook
+    events:
+      - http:
+          path: /jiraWebhook/create
+          method: post

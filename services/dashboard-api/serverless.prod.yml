@@ -1,0 +1,21 @@
+service: dashboard-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  stage: prod
+  region: ap-south-1
+  environment:
+    DB_HOST: ${ssm:/dashboard/prod/DB_HOST}
+    DB_USER: ${ssm:/dashboard/prod/DB_USER}
+    DB_PASSWORD: ${ssm:/dashboard/prod/DB_PASSWORD~true}
+    DB_NAME: ${ssm:/dashboard/prod/DB_NAME}
+
+functions:
+  ${file(serverless.common.yml):functions}
+
+layers:
+  ${file(serverless.common.yml):layers}
+
+plugins:
+  ${file(serverless.common.yml):plugins}

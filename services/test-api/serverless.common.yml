@@ -1,0 +1,19 @@
+service: test-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  stage: ${opt:stage}
+
+layers:
+  modelsLib:
+    path: ../../layers/models_lib
+
+functions:
+  dbHealth:
+    handler: ../../dist/services/test-api/handler.dbHealth
+    events:
+      - http:
+          path: /health/db
+          method: get

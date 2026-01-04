@@ -1,0 +1,70 @@
+service: dora-backend
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  environment:
+    DB_HOST: ${env:DB_HOST}
+    DB_USER: ${env:DB_USER}
+    DB_PASS: ${env:DB_PASS}
+    DB_NAME: ${env:DB_NAME}
+
+plugins:
+  - serverless-offline
+
+package:
+  individually: true
+
+layers:
+  helper_lib:
+    path: layers/helper_lib
+    name: ${self:service}-helper-lib
+    compatibleRuntimes:
+      - nodejs20.x
+  models_lib:
+    path: layers/models_lib
+    name: ${self:service}-models-lib
+    compatibleRuntimes:
+      - nodejs20.x
+
+functions:
+  jiraWebhook:
+    handler: services/jira-webhook/handler.main
+    layers:
+      - { Ref: HelperLibLambdaLayer }
+      - { Ref: ModelsLibLambdaLayer }
+    events:
+      - httpApi:
+          path: /webhook/jira
+          method: post
+
+  githubWebhook:
+    handler: services/github-webhook/handler.main
+    layers:
+      - { Ref: HelperLibLambdaLayer }
+      - { Ref: ModelsLibLambdaLayer }
+    events:
+      - httpApi:
+          path: /webhook/github
+          method: post
+
+  doraAggregator:
+    handler: services/dora-aggregator/handler.main
+    layers:
+      - { Ref: HelperLibLambdaLayer }
+      - { Ref: ModelsLibLambdaLayer }
+    events:
+      - schedule: rate(5 minutes)
+
+  dashboardAPI:
+    handler: services/dashboard-api/handler.main
+    layers:
+      - { Ref: HelperLibLambdaLayer }
+      - { Ref: ModelsLibLambdaLayer }
+    events:
+      - httpApi:
+          path: /dashboard
+          method: get
